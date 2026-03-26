@@ -1,0 +1,116 @@
+-- =========================================
+-- CRIAÇÃO DO BANCO
+-- =========================================
+CREATE DATABASE IF NOT EXISTS faturamento;
+USE faturamento;
+
+-- =========================================
+-- TABELA CLIENTES
+-- =========================================
+CREATE TABLE clientes (
+    codigo INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cidade VARCHAR(100),
+    uf CHAR(2)
+);
+
+-- =========================================
+-- TABELA PRODUTOS
+-- =========================================
+CREATE TABLE produtos (
+    codigo INT AUTO_INCREMENT PRIMARY KEY,
+    descricao VARCHAR(150) NOT NULL,
+    preco_venda DECIMAL(10,2) NOT NULL
+);
+
+-- =========================================
+-- TABELA PEDIDOS (CABECALHO)
+-- =========================================
+CREATE TABLE pedidos (
+    numero INT AUTO_INCREMENT PRIMARY KEY,
+    data_emissao DATE NOT NULL,
+    cliente_id INT NOT NULL,
+    valor_total DECIMAL(12,2) NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_pedidos_clientes
+    FOREIGN KEY (cliente_id)
+    REFERENCES clientes(codigo)
+);
+
+-- =========================================
+-- TABELA ITENS DO PEDIDO
+-- =========================================
+CREATE TABLE pedido_itens (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    numero_pedido INT NOT NULL,
+    produto_id INT NOT NULL,
+    quantidade INT NOT NULL,
+    valor_unitario DECIMAL(10,2) NOT NULL,
+    valor_total DECIMAL(12,2) NOT NULL,
+
+    CONSTRAINT fk_itens_pedido
+    FOREIGN KEY (numero_pedido)
+    REFERENCES pedidos(numero),
+
+    CONSTRAINT fk_itens_produto
+    FOREIGN KEY (produto_id)
+    REFERENCES produtos(codigo)
+);
+
+-- =========================================
+-- ÍNDICES (DIFERENCIAL IMPORTANTE)
+-- =========================================
+CREATE INDEX idx_pedidos_cliente ON pedidos(cliente_id);
+CREATE INDEX idx_itens_pedido ON pedido_itens(numero_pedido);
+CREATE INDEX idx_itens_produto ON pedido_itens(produto_id);
+CREATE INDEX idx_pedido_produto ON pedido_itens(numero_pedido, produto_id);
+
+-- =========================================
+-- INSERT CLIENTES (20 REGISTROS)
+-- =========================================
+INSERT INTO clientes (nome, cidade, uf) VALUES
+('João Silva', 'São Paulo', 'SP'),
+('Maria Souza', 'Rio de Janeiro', 'RJ'),
+('Carlos Pereira', 'Belo Horizonte', 'MG'),
+('Ana Costa', 'Curitiba', 'PR'),
+('Pedro Santos', 'Porto Alegre', 'RS'),
+('Juliana Lima', 'Salvador', 'BA'),
+('Fernando Alves', 'Fortaleza', 'CE'),
+('Camila Rocha', 'Recife', 'PE'),
+('Rafael Gomes', 'Goiânia', 'GO'),
+('Patrícia Martins', 'Florianópolis', 'SC'),
+('Lucas Ribeiro', 'Campinas', 'SP'),
+('Beatriz Fernandes', 'Niterói', 'RJ'),
+('Ricardo Barbosa', 'Uberlândia', 'MG'),
+('Amanda Teixeira', 'Londrina', 'PR'),
+('Bruno Carvalho', 'Caxias do Sul', 'RS'),
+('Vanessa Freitas', 'Natal', 'RN'),
+('Gustavo Pinto', 'Manaus', 'AM'),
+('Larissa Melo', 'Belém', 'PA'),
+('Thiago Duarte', 'Vitória', 'ES'),
+('Renata Nogueira', 'Brasília', 'DF');
+
+-- =========================================
+-- INSERT PRODUTOS (20 REGISTROS)
+-- =========================================
+INSERT INTO produtos (descricao, preco_venda) VALUES
+('Teclado Mecânico', 120.00),
+('Mouse Óptico', 50.00),
+('Monitor LED 21"', 650.00),
+('Notebook i5', 3500.00),
+('Impressora Laser', 900.00),
+('Cadeira Gamer', 1200.00),
+('Mesa Escritório', 800.00),
+('HD SSD 512GB', 300.00),
+('Memória RAM 16GB', 400.00),
+('Webcam Full HD', 200.00),
+('Headset Gamer', 350.00),
+('Mousepad RGB', 80.00),
+('Roteador Wi-Fi', 250.00),
+('Switch 8 Portas', 180.00),
+('Fonte 600W', 320.00),
+('Placa de Vídeo GTX', 2500.00),
+('Processador i7', 2200.00),
+('Cooler CPU', 150.00),
+('Gabinete ATX', 450.00),
+('Monitor 27" 4K', 1800.00);

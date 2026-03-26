@@ -1,0 +1,24 @@
+# Delphi
+*.dcu
+*.exe
+*.identcache
+*.local
+*.map
+*.dcp
+*.drc
+*.res
+*.stat
+
+# Pastas
+__history/
+Win32/
+Win64/
+Debug/
+Release/
+
+# Config IDE
+*.proj.local
+*.groupproj.local
+
+# Backup
+*.~*
